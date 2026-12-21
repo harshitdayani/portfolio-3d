@@ -1,0 +1,55 @@
+@import 'tailwindcss';
+
+/* Side-by-side layout: large screens, and phones held sideways. Matches `portrait` in Director.jsx. */
+@custom-variant wide (@media (min-aspect-ratio: 1/1));
+
+@theme {
+  --color-obsidian: #110e0c;
+  --color-espresso: #1a1512;
+  --color-fog: #1d1611;
+  --color-copper: #e06d3b;
+  --color-amber: #f59e0b;
+  --color-champagne: #e8c589;
+  --color-alabaster: #f6f1eb;
+  --color-sand: #b8aba0;
+  --font-sans: 'Inter', system-ui, sans-serif;
+  --font-display: 'Space Grotesk', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+  --animate-rise: rise .6s cubic-bezier(.16, 1, .3, 1) backwards;
+  @keyframes rise { from { opacity: 0; transform: translateY(18px); } }
+}
+
+@layer base {
+  html { background: var(--color-obsidian); color: var(--color-sand); }
+  body { font-family: var(--font-sans); -webkit-font-smoothing: antialiased; overflow-x: clip; }
+  button { cursor: pointer; }
+  :focus-visible { outline: 2px solid var(--color-champagne); outline-offset: 3px; }
+  ::selection { background: var(--color-copper); color: var(--color-obsidian); }
+}
+
+/* Smoked espresso glass with a thin copper edge */
+@utility glass {
+  background: rgba(28, 22, 18, .72);
+  border: 1px solid rgba(224, 109, 59, .28);
+  backdrop-filter: blur(12px);
+}
+@utility chip {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  line-height: 1.4;
+  padding: 4px 9px;
+  border-radius: 6px;
+  color: var(--color-champagne);
+  border: 1px solid rgba(232, 197, 137, .22);
+  background: rgba(232, 197, 137, .06);
+  transition: transform .25s, box-shadow .25s, border-color .25s;
+  &:hover {
+    transform: translateY(-3px);
+    border-color: var(--color-copper);
+    box-shadow: 0 6px 18px rgba(224, 109, 59, .35);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
