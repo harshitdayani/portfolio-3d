@@ -29,6 +29,7 @@ npm install -D tailwindcss @tailwindcss/vite
 | `src/careerData.js` | Every company, role, number, skill and link |
 | `src/CareerJourney3D.jsx` | The canvas, scrolling, jumping and page layout |
 | `src/loader.js`, `src/loader.css` | The opening screen. Its words are in `index.html` |
+| `public/logo.svg` | The logo used on the site. `public/favicon.svg` and `.ico` are the tab icon, drawn to stay sharp when tiny. `brand/` has versions to download and share |
 | `src/journey/path.js` | The path, and how scroll turns into walking |
 | `src/journey/Director.jsx` | Moves the walk along and frames the camera |
 | `src/journey/Character.jsx` | The character, its outfits and its movements |

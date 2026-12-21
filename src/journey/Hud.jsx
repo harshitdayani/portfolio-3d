@@ -86,12 +86,15 @@ export const Card = ({ stage, ...props }) => (stage.buildingStyle === 'hub' ? <H
 
 export function Header() {
   return (
-    <header className="pointer-events-none fixed inset-x-0 top-0 z-20 flex items-center justify-between gap-4 bg-gradient-to-b from-obsidian/80 to-transparent px-5 pt-4 pb-8 sm:px-8">
-      <div className="pointer-events-auto">
-        <h1 className="font-display text-lg leading-tight font-bold text-alabaster">{PROFILE.name}</h1>
-        <p className="text-[13px]">{PROFILE.title}</p>
+    <header className="pointer-events-none fixed inset-x-0 top-0 z-20 flex items-center justify-between gap-3 bg-gradient-to-b from-obsidian/80 to-transparent px-4 pt-4 pb-8 sm:px-8">
+      <div className="pointer-events-auto flex items-center gap-2 sm:gap-3">
+        <img src="/logo.svg" alt="" className="h-7 sm:h-9" />
+        <div>
+          <h1 className="font-display leading-tight font-bold whitespace-nowrap text-alabaster sm:text-lg">{PROFILE.name}</h1>
+          <p className="hidden text-[13px] sm:block">{PROFILE.title}</p>
+        </div>
       </div>
-      <nav className="pointer-events-auto flex items-center gap-4" aria-label="Contact">
+      <nav className="pointer-events-auto flex items-center gap-3 sm:gap-4" aria-label="Contact">
         <a href={links.resume} {...outside} className="py-2 text-[15px] font-medium text-alabaster transition hover:text-champagne">Resume</a>
         <a href={links.hire} className="rounded-lg bg-copper px-4 py-2 font-display text-[15px] font-bold text-obsidian transition hover:bg-amber">Hire me</a>
       </nav>
